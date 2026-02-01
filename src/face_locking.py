@@ -34,7 +34,7 @@ from .recognize import HaarFaceMesh5pt, ArcFaceEmbedderONNX, FaceDBMatcher, Face
 mp_face_mesh = mp.solutions.face_mesh
 
 # Config
-TARGET_IDENTITY = "Babou"  # Change to your enrolled name
+TARGET_IDENTITY = "Gael"  # Change to your enrolled name
 LOCK_TIMEOUT_FRAMES = 10
 MOVE_THRESHOLD_PIX = 20
 EAR_BLINK_THRESHOLD = 0.2

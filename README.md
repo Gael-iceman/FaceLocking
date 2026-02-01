@@ -5,7 +5,7 @@
 This project extends the base face recognition system to implement a "Face Locking" feature. It recognizes a specific enrolled identity, locks onto it for stable tracking (tolerating brief failures), detects simple actions like movements, blinks, and smiles/laughs, and records a timeline of these actions in a timestamped history file. The system remains CPU-only, modular, and explainable, without retraining models or breaking the original recognition pipeline.
 
 ## Features
-- **Manual Identity Selection:** Hardcoded to track one enrolled identity (e.g., "Babou").
+- **Manual Identity Selection:** Hardcoded to track one enrolled identity (e.g., "Gael").
 - **Face Locking:** Confidently recognizes the target and locks (red box indicator), ignoring other faces.
 - **Stable Tracking:** Uses bbox centroid for continuity; timeout (10 frames) for release if face disappears.
 - **Action Detection:** While locked, detects:
@@ -60,7 +60,7 @@ FaceLocking/
 
 ## How to Run
 1. Enroll identities (if needed): `python src/enroll.py` (enter name, capture samples, 's' to save).
-2. Set target in `src/face_locking.py`: Change `TARGET_IDENTITY = "Babou"` to your enrolled name.
+2. Set target in `src/face_locking.py`: Change `TARGET_IDENTITY = "Gael"` to your enrolled name.
 3. Run: `python src/face_locking.py`
    - Controls: 'q' quit, 'r' reload DB.
    - When target appears: Locks (red box), detects actions, logs to file.
@@ -69,7 +69,7 @@ FaceLocking/
 ## How Face Locking Works
 Face locking extends the base recognition pipeline (camera → Haar detection → 5-point MediaPipe landmarks → alignment to 112x112 → ArcFace embedding → cosine distance matching).
 
-1. **Initialization:** Loads enrolled database (`data/db/face_db.npz`). Scans for the hardcoded target identity (e.g., "Babou").
+1. **Initialization:** Loads enrolled database (`data/db/face_db.npz`). Scans for the hardcoded target identity (e.g., "Gael").
 2. **Recognition Phase:** In unlocked mode, detects multi-faces, aligns/embeds each, matches against DB. If target matches (dist < 0.61), locks to that face's bbox/kps.
 3. **Locking:** Sets `locked_face` to the matched FaceDet. Displays red box and "LOCKED: <name>" text. Ignores other faces while locked.
 4. **Stable Tracking:** 
@@ -93,7 +93,7 @@ This ensures continuity ("tolerate brief recognition failures") and focus ("do n
 Detection is simple/geometry-based (no retraining), explainable, and runs only while locked to ensure actions tie to the target identity. Accuracy is "good enough" for education—tune thresholds if needed.
 
 ## How History Files Are Named and Stored
-- **Naming Format:** `<face>_history_<timestamp>.txt` (mandatory, e.g., "babou_history_20260130100000.txt").
+- **Naming Format:** `<face>_history_<timestamp>.txt` (mandatory, e.g., "Gael_history_20260130100000.txt").
   - `<face>`: Lowercase target name.
   - `<timestamp>`: YYYYMMDDHHMMSS from lock start.
 - **Location:** `data/history/` (auto-created).
